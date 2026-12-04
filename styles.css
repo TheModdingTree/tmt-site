@@ -1,0 +1,192 @@
+:root {
+    color-scheme: dark;
+    --background: #0f1115;
+    --border: #272a31;
+    --text: #f3f4f6;
+    --text-medium: #c5c5c5;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Inconsolata", monospace;
+    line-height: 1.5;
+}
+
+main {
+    margin-inline: 5%;
+}
+
+a {
+    color: var(--text-medium);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+.header, .header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+}
+
+.header {
+    align-items: center;
+    justify-content: space-between;
+    row-gap: 0.65rem;
+    padding: 0.75rem 5%;
+    border-bottom: 1px solid var(--border);
+}
+
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--text);
+    font-weight: bold;
+}
+
+.tmt {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5.5rem);
+    padding-block: clamp(3.5rem, 8vw, 7rem) clamp(3rem, 6vw, 5.5rem);
+}
+
+.tmt h1 {
+    margin: 0 0 0.45rem;
+    color: var(--text-medium);
+    font-size: clamp(2.4rem, 5.6vw, 4.55rem);
+    line-height: 1.06;
+    letter-spacing: -0.045em;
+}
+
+.tmt-sub {
+    font-size: 1.55rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.tmt-summary {
+    max-width: 46ch;
+    margin: 1rem 0 0;
+    color: var(--text-medium);
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.tree {
+    --branch-color: #71717a;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    justify-items: center;
+    width: min(100%, 27rem);
+    margin-inline: auto;
+}
+
+.tree > img, .tree-trunk {
+    grid-column: 1 / -1;
+}
+
+.tree > img {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+}
+
+.tree-trunk {
+    height: 1.8rem;
+    border-left: 1px solid var(--branch-color);
+}
+
+.tree::before, .tree::after {
+    content: "";
+    grid-row: 3;
+    justify-self: stretch;
+    box-sizing: border-box;
+    height: 1.5rem;
+    border: solid var(--branch-color);
+}
+
+.tree::before {
+    grid-column: 2;
+    border-width: 1px 0 0 1px;
+}
+
+.tree::after {
+    grid-column: 3;
+    border-width: 1px 1px 0 0;
+}
+
+.tree > a {
+    display: grid;
+    place-content: center;
+    grid-column: span 2;
+    min-height: 2.4rem;
+    margin-inline: 0.35rem;
+    padding: 0.35rem clamp(0.5rem, 2vw, 1.1rem);
+    border: 1px solid var(--branch-color);
+    border-radius: 4px;
+    color: var(--text);
+    font-weight: bold;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+}
+
+.tree > a:hover,
+.tree:has(> a:hover) .tree-trunk,
+.tree:has(> a:first-of-type:hover)::before,
+.tree:has(> a:last-of-type:hover)::after {
+    border-color: var(--text-medium);
+}
+
+.tree > .primary-action {
+    border-color: var(--text-medium);
+    background: var(--text-medium);
+    color: var(--background);
+}
+
+.tree > .primary-action:hover {
+    background: var(--text);
+}
+
+.resources {
+    margin: 0 0 3rem;
+    border-top: 1px solid var(--border);
+}
+
+.resources > div {
+    display: grid;
+    grid-template-columns: minmax(10rem, 0.7fr) minmax(0, 2fr);
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.resources dt {
+    font-weight: bold;
+}
+
+.resources dd {
+    margin: 0;
+    color: var(--text-medium);
+}
+
+@media (max-width: 44rem) {
+    .tmt {
+        grid-template-columns: 1fr;
+        gap: 2.75rem;
+    }
+}
+
+@media (max-width: 31rem) {
+    .resources > div {
+        grid-template-columns: 1fr;
+    }
+}
